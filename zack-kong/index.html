@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Zack Kong — Gideon Dinar</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="game-wrap">
+    <header class="hud">
+      <div class="hud-item">
+        <span class="hud-label">Score</span>
+        <span id="score" class="hud-value">0</span>
+      </div>
+      <h1 class="title">Zack Kong</h1>
+      <div class="hud-item">
+        <span class="hud-label">Best</span>
+        <span id="best" class="hud-value">0</span>
+      </div>
+    </header>
+
+    <div class="sub">Climb up and say hi — dodge whatever Zack drops along the way</div>
+
+    <div class="board-wrap">
+      <canvas id="board" width="420" height="520"></canvas>
+      <button id="mute-btn" class="icon-btn" aria-label="Toggle sound">🔊</button>
+      <div class="lives" id="lives">❤️❤️❤️</div>
+
+      <div id="overlay" class="overlay">
+        <div class="overlay-card">
+          <h2 id="overlay-title">Zack Kong</h2>
+          <p id="overlay-msg">Climb the ladders, dodge the falafel/coffee/paperwork Zack keeps dropping, and reach the top to say hi.<br>Arrows/WASD to move &amp; climb, Space to hop.</p>
+          <button id="start-btn">Play</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="touch-controls" id="touch-controls">
+      <button class="tc-btn" data-dir="up" aria-label="Up">▲</button>
+      <div class="tc-row">
+        <button class="tc-btn" data-dir="left" aria-label="Left">◀</button>
+        <button class="tc-btn" data-dir="jump" aria-label="Jump">⤒</button>
+        <button class="tc-btn" data-dir="right" aria-label="Right">▶</button>
+      </div>
+      <button class="tc-btn" data-dir="down" aria-label="Down">▼</button>
+    </div>
+
+    <p class="hint">Press <kbd>Space</kbd> to hop over a hazard · <kbd>P</kbd> to pause</p>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>
