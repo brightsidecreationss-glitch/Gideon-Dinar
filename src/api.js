@@ -90,21 +90,21 @@ export const courses = {
 
     const db = await getDb();
     const materialRows = await db.getAllFromIndex('materials', 'course_id', Number(id));
-    for (const m of materialRows) {
-      await db.add('materials', { ...m, id: undefined, course_id: created.id, created_at: nowIso() });
+    for (const { id: _id, ...m } of materialRows) {
+      await db.add('materials', { ...m, course_id: created.id, created_at: nowIso() });
     }
     const assignmentRows = await db.getAllFromIndex('assignments', 'course_id', Number(id));
-    for (const a of assignmentRows) {
-      await db.add('assignments', { ...a, id: undefined, course_id: created.id, due_date: null, created_at: nowIso() });
+    for (const { id: _id, ...a } of assignmentRows) {
+      await db.add('assignments', { ...a, course_id: created.id, due_date: null, created_at: nowIso() });
     }
     const readingRows = await db.getAllFromIndex('readings', 'course_id', Number(id));
-    for (const r of readingRows) {
-      await db.add('readings', { ...r, id: undefined, course_id: created.id, created_at: nowIso() });
+    for (const { id: _id, ...r } of readingRows) {
+      await db.add('readings', { ...r, course_id: created.id, created_at: nowIso() });
     }
     if (includeStudents) {
       const studentRows = await db.getAllFromIndex('students', 'course_id', Number(id));
-      for (const s of studentRows) {
-        await db.add('students', { ...s, id: undefined, course_id: created.id, created_at: nowIso() });
+      for (const { id: _id, ...s } of studentRows) {
+        await db.add('students', { ...s, course_id: created.id, created_at: nowIso() });
       }
     }
     return created;

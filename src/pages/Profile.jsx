@@ -2,21 +2,7 @@ export default function Profile({ onTakeTour, onSignOut }) {
   return (
     <div style={{ maxWidth: 420 }}>
       <div style={{ textAlign: 'center', padding: '20px 0 28px' }}>
-        <div
-          style={{
-            width: 72,
-            height: 72,
-            borderRadius: '50%',
-            background: 'var(--accent)',
-            color: '#fff',
-            fontFamily: 'var(--font-serif)',
-            fontSize: 26,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            margin: '0 auto 14px',
-          }}
-        >
+        <div className="avatar" style={{ width: 72, height: 72, fontSize: 26, margin: '0 auto 14px' }}>
           SD
         </div>
         <h1 style={{ fontSize: 20, marginBottom: 2 }}>Dr. Dinar</h1>

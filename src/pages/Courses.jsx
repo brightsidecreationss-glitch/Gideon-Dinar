@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { courses as coursesApi } from '../api.js';
+import { courses as coursesApi, students as studentsApi, assignments as assignmentsApi } from '../api.js';
 import Modal from '../components/Modal.jsx';
 
 const emptyCourse = { name: '', code: '', term: '', description: '' };
@@ -12,14 +12,28 @@ export default function Courses() {
   const [duplicating, setDuplicating] = useState(null); // course object
   const [error, setError] = useState('');
 
-  function reload() {
-    coursesApi
-      .list(showArchived ? '1' : '0')
-      .then(setList)
-      .catch((err) => setError(err.message));
+  async function reload() {
+    try {
+      const courses = await coursesApi.list(showArchived ? '1' : '0');
+      const withCounts = await Promise.all(
+        courses.map(async (c) => {
+          const [studentRows, assignmentRows] = await Promise.all([
+            studentsApi.listByCourse(c.id),
+            assignmentsApi.listByCourse(c.id),
+          ]);
+          return { ...c, studentCount: studentRows.length, assignmentCount: assignmentRows.length };
+        })
+      );
+      setList(withCounts);
+    } catch (err) {
+      setError(err.message);
+    }
   }
 
-  useEffect(reload, [showArchived]);
+  useEffect(() => {
+    reload();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [showArchived]);
 
   async function handleSave(form) {
     if (editing === 'new') {
@@ -75,44 +89,50 @@ export default function Courses() {
             : 'No active courses yet. Create one, then open it to add students, materials, assignments, and readings.'}
         </div>
       ) : (
-        <div className="card">
-          <table>
-            <thead>
-              <tr>
-                <th>Name</th>
-                <th>Code</th>
-                <th>Term</th>
-                <th style={{ width: 260 }}></th>
-              </tr>
-            </thead>
-            <tbody>
-              {list.map((c) => (
-                <tr key={c.id}>
-                  <td>
-                    <Link to={`/courses/${c.id}`}>{c.name}</Link>
-                  </td>
-                  <td>{c.code || '—'}</td>
-                  <td>{c.term}</td>
-                  <td>
-                    <div style={{ display: 'flex', gap: 6, justifyContent: 'flex-end' }}>
-                      <button className="btn btn-sm" onClick={() => setEditing(c)}>
-                        Edit
-                      </button>
-                      <button className="btn btn-sm" onClick={() => setDuplicating(c)}>
-                        Duplicate to new term
-                      </button>
-                      <button className="btn btn-sm" onClick={() => handleArchiveToggle(c)}>
-                        {c.archived ? 'Unarchive' : 'Archive'}
-                      </button>
-                      <button className="btn btn-sm btn-danger" onClick={() => handleDelete(c)}>
-                        Delete
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="course-grid">
+          {list.map((c) => (
+            <div key={c.id} className="course-card">
+              <div>
+                <Link to={`/courses/${c.id}`} style={{ fontWeight: 700, fontSize: 17, fontFamily: 'var(--font-serif)', textDecoration: 'none' }}>
+                  {c.name}
+                </Link>
+                <div className="muted" style={{ fontSize: 13, marginTop: 2 }}>
+                  {c.term}
+                  {c.code ? ` · ${c.code}` : ''}
+                </div>
+              </div>
+
+              {c.description && (
+                <p className="muted" style={{ fontSize: 13, margin: 0, overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' }}>
+                  {c.description}
+                </p>
+              )}
+
+              <div style={{ display: 'flex', gap: 8 }}>
+                <span className="tag tag-info">
+                  {c.studentCount} student{c.studentCount === 1 ? '' : 's'}
+                </span>
+                <span className="tag tag-muted">
+                  {c.assignmentCount} assignment{c.assignmentCount === 1 ? '' : 's'}
+                </span>
+              </div>
+
+              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 'auto', paddingTop: 4 }}>
+                <button className="btn btn-sm" onClick={() => setEditing(c)}>
+                  Edit
+                </button>
+                <button className="btn btn-sm" onClick={() => setDuplicating(c)}>
+                  Duplicate
+                </button>
+                <button className="btn btn-sm" onClick={() => handleArchiveToggle(c)}>
+                  {c.archived ? 'Unarchive' : 'Archive'}
+                </button>
+                <button className="btn btn-sm btn-danger" onClick={() => handleDelete(c)}>
+                  Delete
+                </button>
+              </div>
+            </div>
+          ))}
         </div>
       )}
 

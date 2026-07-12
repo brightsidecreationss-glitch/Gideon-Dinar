@@ -86,7 +86,7 @@ export default function Readings({ course }) {
               </option>
             ))}
           </select>
-          <select value={filters.required} onChange={(e) => setFilters({ ...filters, required: e.target.value })} style={{ width: 140 }}>
+          <select value={filters.required} onChange={(e) => setFilters({ ...filters, required: e.target.value })} style={{ width: 190 }}>
             <option value="">Required &amp; supplementary</option>
             <option value="1">Required only</option>
             <option value="0">Supplementary only</option>
@@ -139,16 +139,20 @@ export default function Readings({ course }) {
                     </div>
                   </td>
                   <td>
-                    <span className="tag">{r.source_type}</span>
+                    <span className="tag tag-info">{r.source_type}</span>
                   </td>
                   <td>
                     {[...r.region_tags, ...r.topic_tags].map((t) => (
-                      <span key={t} className="tag">
+                      <span key={t} className="tag tag-muted">
                         {t}
                       </span>
                     ))}
                   </td>
-                  <td>{r.required ? 'Required' : 'Supplementary'}</td>
+                  <td>
+                    <span className={`tag ${r.required ? 'tag-warning' : 'tag-muted'}`}>
+                      {r.required ? 'Required' : 'Supplementary'}
+                    </span>
+                  </td>
                   <td>
                     <div style={{ display: 'flex', gap: 6, justifyContent: 'flex-end' }}>
                       <button className="btn btn-sm" onClick={() => setEditing(r)}>

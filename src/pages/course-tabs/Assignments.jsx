@@ -5,6 +5,13 @@ import Modal from '../../components/Modal.jsx';
 
 const emptyAssignment = { title: '', type: 'assignment', due_date: '', max_points: 100, weight: 0 };
 
+const TYPE_TAG = {
+  assignment: 'tag-info',
+  exam: 'tag-danger',
+  quiz: 'tag-warning',
+  participation: 'tag-success',
+};
+
 export default function Assignments({ course }) {
   const [list, setList] = useState([]);
   const [editing, setEditing] = useState(null);
@@ -68,7 +75,7 @@ export default function Assignments({ course }) {
                 <tr key={a.id}>
                   <td>{a.title}</td>
                   <td>
-                    <span className="tag">{a.type}</span>
+                    <span className={`tag ${TYPE_TAG[a.type] || ''}`}>{a.type}</span>
                   </td>
                   <td>{a.due_date || '—'}</td>
                   <td>{a.max_points}</td>

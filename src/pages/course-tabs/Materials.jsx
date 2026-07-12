@@ -7,6 +7,14 @@ import Modal from '../../components/Modal.jsx';
 const TYPES = ['syllabus', 'reading', 'lecture notes', 'slides', 'other'];
 const emptyMaterial = { title: '', type: 'other', week: '', module: '', url: '', notes: '' };
 
+const TYPE_TAG = {
+  syllabus: 'tag-danger',
+  reading: 'tag-info',
+  'lecture notes': 'tag-warning',
+  slides: 'tag-success',
+  other: 'tag-muted',
+};
+
 export default function Materials({ course }) {
   const [list, setList] = useState([]);
   const [query, setQuery] = useState('');
@@ -96,7 +104,7 @@ export default function Materials({ course }) {
                   <td>{m.week ?? '—'}</td>
                   <td>{m.title}</td>
                   <td>
-                    <span className="tag">{m.type}</span>
+                    <span className={`tag ${TYPE_TAG[m.type] || ''}`}>{m.type}</span>
                   </td>
                   <td>{m.module || '—'}</td>
                   <td>

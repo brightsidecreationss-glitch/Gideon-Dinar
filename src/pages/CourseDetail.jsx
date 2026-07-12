@@ -61,14 +61,15 @@ function Tab({ to, label, end }) {
       to={to}
       end={end}
       style={({ isActive }) => ({
-        padding: '8px 14px',
+        padding: '8px 16px',
+        borderRadius: 10,
         textDecoration: 'none',
         fontSize: 14,
         whiteSpace: 'nowrap',
         color: isActive ? 'var(--accent)' : 'var(--text-muted)',
-        borderBottom: isActive ? '2px solid var(--accent)' : '2px solid transparent',
-        marginBottom: -1,
-        fontWeight: isActive ? 600 : 400,
+        background: isActive ? 'var(--surface)' : 'transparent',
+        boxShadow: isActive ? 'var(--shadow-sm)' : 'none',
+        fontWeight: isActive ? 600 : 500,
       })}
     >
       {label}

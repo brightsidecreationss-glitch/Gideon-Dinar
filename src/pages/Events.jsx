@@ -95,7 +95,7 @@ export default function Events() {
                   <td>{formatDates(e.start_date, e.end_date)}</td>
                   <td>{e.title}</td>
                   <td>
-                    <span className="tag">{e.type}</span>
+                    <span className={`tag ${e.category === 'travel' ? 'tag-warning' : 'tag-info'}`}>{e.type}</span>
                   </td>
                   <td>
                     {e.category === 'course' && e.course_id && courseById[e.course_id] ? (
