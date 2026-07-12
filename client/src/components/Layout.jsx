@@ -1,6 +1,6 @@
 import { NavLink } from 'react-router-dom';
 
-export default function Layout({ children, onSignOut }) {
+export default function Layout({ children, onSignOut, onTakeTour }) {
   return (
     <div style={{ display: 'flex', minHeight: '100vh' }}>
       <aside
@@ -25,7 +25,14 @@ export default function Layout({ children, onSignOut }) {
         </nav>
         <div style={{ marginTop: 'auto', padding: '16px 20px 0', borderTop: '1px solid var(--border)' }}>
           <div style={{ fontSize: 13, fontWeight: 600 }}>Prof. Dinar</div>
-          <button className="btn btn-sm" style={{ marginTop: 8, width: '100%' }} onClick={onSignOut}>
+          <button
+            className="btn btn-sm"
+            style={{ marginTop: 8, width: '100%', background: 'none', border: 'none', color: 'var(--accent)', justifyContent: 'flex-start', padding: '4px 0' }}
+            onClick={onTakeTour}
+          >
+            Take a tour
+          </button>
+          <button className="btn btn-sm" style={{ marginTop: 4, width: '100%' }} onClick={onSignOut}>
             Sign out
           </button>
         </div>
