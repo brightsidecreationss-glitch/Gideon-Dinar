@@ -11,11 +11,11 @@ const STEPS = [
   },
   {
     title: 'Courses',
-    body: 'Create a course with its name, code, term, and description. Archive courses you’re done with instead of deleting them, and use "Duplicate to new term" to carry a course’s materials, assignments, and reading list into the next semester without rebuilding it.',
+    body: 'Create a course with its name, code, term, and description, then open it — that’s where its roster, materials, assignments, grading, and readings all live, each in its own tab. Archive courses you’re done with instead of deleting them, and use "Duplicate to new term" to carry a course’s materials, assignments, and reading list into the next semester without rebuilding it.',
   },
   {
     title: 'Students',
-    body: 'Each course has its own roster. Add students one at a time or import a whole class from a CSV file (name, email, student ID). Search the roster as it grows.',
+    body: 'Open a course, and its Students tab is where the roster lives. Add students one at a time or import a whole class from a CSV file (name, email, student ID). Search the roster as it grows.',
   },
   {
     title: 'Materials',
@@ -28,6 +28,10 @@ const STEPS = [
   {
     title: 'Readings & Case Studies',
     body: 'A dedicated reading list for each course — built for International Relations coursework. Tag each entry by region, topic, and source type (journal article, policy brief, case study, and more), mark it required or supplementary, and assign it to a week. Filter across a course’s list, then export a formatted PDF reading list with citations to hand out to students.',
+  },
+  {
+    title: 'Events & Travel',
+    body: 'A separate section for everything that isn’t a course deadline: guest lectures, office hours, and field trips tied to a course, plus conferences and travel that aren’t. They show up on the Dashboard alongside upcoming assignment deadlines.',
   },
   {
     title: 'You’re set',

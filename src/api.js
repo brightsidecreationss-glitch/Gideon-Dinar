@@ -483,6 +483,67 @@ function toTagArray(value) {
     .filter(Boolean);
 }
 
+// ---------- events & travel ----------
+
+export const events = {
+  async list({ category } = {}) {
+    const db = await getDb();
+    let rows = await db.getAll('events');
+    if (category) rows = rows.filter((e) => e.category === category);
+    return rows.sort((a, b) => a.start_date.localeCompare(b.start_date));
+  },
+
+  async upcoming(limit = 10) {
+    const today = nowIso().slice(0, 10);
+    const all = await events.list();
+    return all.filter((e) => (e.end_date || e.start_date) >= today).slice(0, limit);
+  },
+
+  async get(id) {
+    const db = await getDb();
+    const row = await db.get('events', Number(id));
+    if (!row) throw new Error('Event not found');
+    return row;
+  },
+
+  async create({ title, category, type, course_id, start_date, end_date, location, notes }) {
+    if (!title || !start_date) throw new Error('title and start_date are required');
+    if (!category || !['course', 'travel'].includes(category)) throw new Error('category must be "course" or "travel"');
+    const db = await getDb();
+    const record = {
+      title,
+      category,
+      type: type || 'other',
+      course_id: category === 'course' && course_id ? Number(course_id) : null,
+      start_date,
+      end_date: end_date || null,
+      location: location || null,
+      notes: notes || null,
+      created_at: nowIso(),
+    };
+    const id = await db.add('events', record);
+    return { ...record, id };
+  },
+
+  async update(id, patch) {
+    const db = await getDb();
+    const existing = await db.get('events', Number(id));
+    if (!existing) throw new Error('Event not found');
+    const updated = {
+      ...existing,
+      ...patch,
+      course_id: patch.category === 'travel' ? null : (patch.course_id ?? existing.course_id),
+    };
+    await db.put('events', updated);
+    return updated;
+  },
+
+  async remove(id) {
+    const db = await getDb();
+    await db.delete('events', Number(id));
+  },
+};
+
 // ---------- dashboard ----------
 
 export const dashboard = {
@@ -532,6 +593,12 @@ export const dashboard = {
     upcomingDeadlines.sort((a, b) => a.due_date.localeCompare(b.due_date));
     const totalUngraded = courseProgress.reduce((sum, c) => sum + c.ungraded, 0);
 
-    return { upcomingDeadlines: upcomingDeadlines.slice(0, 10), courseProgress, totalUngraded };
+    const courseById = Object.fromEntries(allCourses.map((c) => [c.id, c]));
+    const upcomingEvents = (await events.upcoming(10)).map((e) => ({
+      ...e,
+      course_name: e.course_id ? courseById[e.course_id]?.name ?? null : null,
+    }));
+
+    return { upcomingDeadlines: upcomingDeadlines.slice(0, 10), courseProgress, totalUngraded, upcomingEvents };
   },
 };

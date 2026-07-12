@@ -13,6 +13,7 @@ export default function Layout({ children, onSignOut, onTakeTour }) {
         <nav style={{ display: 'flex', flexDirection: 'column', gap: 2, padding: '0 10px' }}>
           <SidebarItem to="/dashboard" label="Dashboard" />
           <SidebarItem to="/courses" label="Courses" />
+          <SidebarItem to="/events" label="Events & Travel" />
         </nav>
         <div style={{ marginTop: 'auto', padding: '16px 20px 0', borderTop: '1px solid var(--border)' }}>
           <div style={{ fontSize: 13, fontWeight: 600 }}>Dr. Dinar</div>
@@ -42,6 +43,7 @@ export default function Layout({ children, onSignOut, onTakeTour }) {
       <nav className="bottom-nav">
         <BottomNavItem to="/dashboard" label="Dashboard" icon={<HomeIcon />} />
         <BottomNavItem to="/courses" label="Courses" icon={<BookIcon />} />
+        <BottomNavItem to="/events" label="Events" icon={<CalendarIcon />} />
         <BottomNavItem to="/profile" label="Profile" icon={<UserIcon />} />
       </nav>
     </div>
@@ -91,6 +93,16 @@ function BookIcon() {
     <svg className="bottom-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
       <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5v-13Z" strokeLinecap="round" strokeLinejoin="round" />
       <path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5v-13Z" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function CalendarIcon() {
+  return (
+    <svg className="bottom-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+      <rect x="4" y="5.5" width="16" height="14.5" rx="1.5" />
+      <path d="M4 9.5h16" strokeLinecap="round" />
+      <path d="M8 3.5v3.5M16 3.5v3.5" strokeLinecap="round" />
     </svg>
   );
 }

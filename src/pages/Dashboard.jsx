@@ -16,12 +16,26 @@ export default function Dashboard() {
   if (error) return <p className="muted">Could not load dashboard: {error}</p>;
   if (!data) return <p className="muted">Loading…</p>;
 
-  const { upcomingDeadlines, courseProgress, totalUngraded } = data;
+  const { upcomingDeadlines, courseProgress, totalUngraded, upcomingEvents } = data;
 
   return (
     <div>
       <h1>Dashboard</h1>
       <p className="muted">Welcome back, Dr. Dinar. Here's where things stand.</p>
+
+      {courseProgress.length === 0 && (
+        <div className="card" style={{ padding: 20, margin: '20px 0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
+          <div>
+            <div style={{ fontWeight: 600, marginBottom: 2 }}>Start with a course</div>
+            <p className="muted" style={{ margin: 0, fontSize: 13 }}>
+              Students, materials, assignments, grading, and readings all live inside a course. Create one to get going.
+            </p>
+          </div>
+          <Link className="btn btn-primary" to="/courses">
+            + New course
+          </Link>
+        </div>
+      )}
 
       <div className="stat-grid">
         <StatCard label="Active courses" value={courseProgress.length} />
@@ -69,6 +83,22 @@ export default function Dashboard() {
                 <div style={{ fontWeight: 600 }}>{a.title}</div>
                 <div className="muted" style={{ fontSize: 12 }}>
                   {a.course_name} ({a.course_term}) · due {a.due_date}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="card" style={{ padding: 20 }}>
+          <h3>Upcoming events & travel</h3>
+          {upcomingEvents.length === 0 && <p className="muted">Nothing scheduled.</p>}
+          <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+            {upcomingEvents.map((e) => (
+              <li key={e.id} style={{ padding: '10px 0', borderBottom: '1px solid var(--border)' }}>
+                <div style={{ fontWeight: 600 }}>{e.title}</div>
+                <div className="muted" style={{ fontSize: 12 }}>
+                  {e.end_date && e.end_date !== e.start_date ? `${e.start_date} – ${e.end_date}` : e.start_date}
+                  {e.course_name ? ` · ${e.course_name}` : e.location ? ` · ${e.location}` : ''}
                 </div>
               </li>
             ))}

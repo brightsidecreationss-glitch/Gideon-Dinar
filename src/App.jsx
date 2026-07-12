@@ -6,6 +6,7 @@ import Login from './pages/Login.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 import Courses from './pages/Courses.jsx';
 import CourseDetail from './pages/CourseDetail.jsx';
+import Events from './pages/Events.jsx';
 import Profile from './pages/Profile.jsx';
 
 const PROFILE_KEY = 'dinar_profile_active';
@@ -53,6 +54,7 @@ export default function App() {
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/courses" element={<Courses />} />
         <Route path="/courses/:courseId/*" element={<CourseDetail />} />
+        <Route path="/events" element={<Events />} />
         <Route path="/profile" element={<Profile onTakeTour={takeTour} onSignOut={signOut} />} />
         <Route path="*" element={<Navigate to="/dashboard" replace />} />
       </Routes>

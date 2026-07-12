@@ -42,7 +42,7 @@ npm run preview    # serve the build locally to test
 - `src/lib/csv.js` / `src/lib/exports.js` — in-browser CSV import/export
   and PDF generation (via `papaparse` and `jsPDF`).
 - `src/components/Layout.jsx` — responsive shell: a sidebar on desktop, a
-  bottom tab bar (Dashboard / Courses / Profile) on phones.
+  bottom tab bar (Dashboard / Courses / Events / Profile) on phones.
 - `vite.config.js` — PWA manifest, icons, and offline service worker via
   `vite-plugin-pwa`.
 
@@ -60,8 +60,11 @@ npm run preview    # serve the build locally to test
 - Readings & Case Studies: a dedicated per-course reading list (source
   type, region/topic tags, week, required vs. supplementary), filterable,
   exportable as a formatted PDF handout with citations
-- Dashboard: upcoming deadlines, ungraded submissions, and grading progress
-  across all active courses
+- Events & Travel: a top-level log for everything that isn't a course
+  deadline — guest lectures, office hours, and field trips tied to a
+  course, plus conferences and travel that aren't
+- Dashboard: upcoming deadlines, upcoming events/travel, ungraded
+  submissions, and grading progress across all active courses
 - A "Dr. Dinar" profile screen personalizes the app and includes sign out
   and a replayable first-run walkthrough (no external auth — this is a
   single-user, on-device tool)

@@ -69,7 +69,11 @@ export default function Courses() {
       {error && <p style={{ color: 'var(--danger)' }}>{error}</p>}
 
       {list.length === 0 ? (
-        <div className="card empty-state">No {showArchived ? 'archived' : 'active'} courses yet.</div>
+        <div className="card empty-state">
+          {showArchived
+            ? 'No archived courses yet.'
+            : 'No active courses yet. Create one, then open it to add students, materials, assignments, and readings.'}
+        </div>
       ) : (
         <div className="card">
           <table>
