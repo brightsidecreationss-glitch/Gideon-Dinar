@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 const STEPS = [
   {
-    title: 'Welcome, Prof. Dinar',
+    title: 'Welcome, Dr. Dinar',
     body: 'This is your course and grading manager — built to keep every course, term, and reading list organized in one place. Everything is stored locally on this machine, so it works offline and your data stays private.',
   },
   {

@@ -1,6 +1,6 @@
 # Dinar Course Manager
 
-A local, offline course and grading manager for Prof. Shlomi Dinar (Dean of
+A local, offline course and grading manager for Dr. Shlomi Dinar (Dean of
 International Relations). React + Vite frontend, Express + SQLite
 (`better-sqlite3`) backend. All data — courses, students, materials,
 assignments, grades, and the readings/case-studies library — is stored in a
@@ -54,5 +54,5 @@ Open http://localhost:4000.
   exportable as a formatted PDF handout with citations
 - Dashboard: upcoming deadlines, ungraded submissions, and grading progress
   across all active courses
-- A simple "Prof. Dinar" profile screen personalizes the app (no external
+- A simple "Dr. Dinar" profile screen personalizes the app (no external
   auth — this is a single-user, offline tool)

@@ -21,7 +21,7 @@ export default function Dashboard() {
   return (
     <div>
       <h1>Dashboard</h1>
-      <p className="muted">Welcome back, Prof. Dinar. Here's where things stand.</p>
+      <p className="muted">Welcome back, Dr. Dinar. Here's where things stand.</p>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16, margin: '24px 0' }}>
         <StatCard label="Active courses" value={courseProgress.length} />

@@ -27,7 +27,7 @@ export default function Login({ onEnter }) {
         >
           SD
         </div>
-        <h1 style={{ fontSize: 22, marginBottom: 4 }}>Prof. Dinar</h1>
+        <h1 style={{ fontSize: 22, marginBottom: 4 }}>Dr. Dinar</h1>
         <p className="muted" style={{ marginBottom: 28 }}>
           Dean of International Relations
           <br />
