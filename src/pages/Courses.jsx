@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { courses as coursesApi, students as studentsApi, assignments as assignmentsApi } from '../api.js';
 import Modal from '../components/Modal.jsx';
+import Fab from '../components/Fab.jsx';
 
 const emptyCourse = { name: '', code: '', term: '', description: '' };
 
@@ -117,7 +118,7 @@ export default function Courses() {
                 </span>
               </div>
 
-              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 'auto', paddingTop: 4 }}>
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 'auto', paddingTop: 4 }}>
                 <button className="btn btn-sm" onClick={() => setEditing(c)}>
                   Edit
                 </button>
@@ -147,6 +148,8 @@ export default function Courses() {
       {duplicating && (
         <DuplicateModal course={duplicating} onCancel={() => setDuplicating(null)} onSave={handleDuplicate} />
       )}
+
+      <Fab onClick={() => setEditing('new')} label="New course" />
     </div>
   );
 }

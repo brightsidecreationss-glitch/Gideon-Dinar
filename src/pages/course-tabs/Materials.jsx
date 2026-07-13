@@ -3,6 +3,8 @@ import { materials as materialsApi } from '../../api.js';
 import { exportMaterialsPdf } from '../../lib/exports.js';
 import { useFileUrl } from '../../lib/files.js';
 import Modal from '../../components/Modal.jsx';
+import FileDropZone from '../../components/FileDropZone.jsx';
+import Fab from '../../components/Fab.jsx';
 
 const TYPES = ['syllabus', 'reading', 'lecture notes', 'slides', 'other'];
 const emptyMaterial = { title: '', type: 'other', week: '', module: '', url: '', notes: '' };
@@ -111,7 +113,7 @@ export default function Materials({ course }) {
                     <MaterialLink material={m} />
                   </td>
                   <td>
-                    <div style={{ display: 'flex', gap: 6, justifyContent: 'flex-end' }}>
+                    <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
                       <button className="btn btn-sm" onClick={() => setEditing(m)}>
                         Edit
                       </button>
@@ -130,6 +132,8 @@ export default function Materials({ course }) {
       {editing && (
         <MaterialFormModal initial={editing === 'new' ? emptyMaterial : editing} onCancel={() => setEditing(null)} onSave={handleSave} />
       )}
+
+      <Fab onClick={() => setEditing('new')} label="Add material" />
     </div>
   );
 }
@@ -200,8 +204,8 @@ function MaterialFormModal({ initial, onCancel, onSave }) {
           <input value={form.url || ''} onChange={(e) => setForm({ ...form, url: e.target.value })} placeholder="https://…" />
         </div>
         <div className="field">
-          <label>Or upload a file{initial.file_name ? ` (current: ${initial.file_name})` : ''}</label>
-          <input type="file" onChange={(e) => setFile(e.target.files[0])} />
+          <label>Or attach a file</label>
+          <FileDropZone file={file} currentFileName={initial.file_name} onChange={setFile} />
         </div>
         <div className="field">
           <label>Notes</label>

@@ -1,8 +1,10 @@
 import { NavLink } from 'react-router-dom';
+import GlobeBackdrop from './GlobeBackdrop.jsx';
 
 export default function Layout({ children, onSignOut, onTakeTour }) {
   return (
     <div className="app-shell">
+      <GlobeBackdrop />
       <aside className="sidebar">
         <div style={{ padding: '0 20px 20px', borderBottom: '1px solid var(--border)', marginBottom: 16 }}>
           <div style={{ fontFamily: 'var(--font-serif)', fontSize: 17, fontWeight: 700 }}>Dinar</div>

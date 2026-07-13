@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { assignments as assignmentsApi } from '../../api.js';
 import Modal from '../../components/Modal.jsx';
+import Fab from '../../components/Fab.jsx';
 
 const emptyAssignment = { title: '', type: 'assignment', due_date: '', max_points: 100, weight: 0 };
 
@@ -81,7 +82,7 @@ export default function Assignments({ course }) {
                   <td>{a.max_points}</td>
                   <td>{a.weight}</td>
                   <td>
-                    <div style={{ display: 'flex', gap: 6, justifyContent: 'flex-end' }}>
+                    <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
                       <Link className="btn btn-sm" to={`/courses/${course.id}/grading?assignment=${a.id}`}>
                         Grade
                       </Link>
@@ -107,6 +108,8 @@ export default function Assignments({ course }) {
           onSave={handleSave}
         />
       )}
+
+      <Fab onClick={() => setEditing('new')} label="Add assignment" />
     </div>
   );
 }

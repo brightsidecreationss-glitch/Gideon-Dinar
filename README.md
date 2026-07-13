@@ -32,6 +32,21 @@ npm run preview    # serve the build locally to test
 `dist/` is a static site — deploy it to any static host (or open
 `dist/index.html` behind any local web server) for it to be installable.
 
+## Deploying to Netlify
+
+A `netlify.toml` is already set up (build command, publish directory, and
+the redirect rule client-side routing needs). Two ways to deploy:
+
+- **Drag and drop**: run `npm run build` locally, then drag the resulting
+  `dist/` folder onto [app.netlify.com/drop](https://app.netlify.com/drop).
+- **Connect the repo**: in Netlify, "Add a new site" → "Import an existing
+  project", pick this repo. It reads `netlify.toml` automatically — no
+  manual build settings needed.
+
+Once deployed, open the Netlify URL and "Add to Home Screen" on a phone
+just like installing from anywhere else — the app still runs entirely
+in the browser with no backend, so Netlify is only serving static files.
+
 ## Structure
 
 - `src/api.js` — the data-access layer (courses, students, materials,

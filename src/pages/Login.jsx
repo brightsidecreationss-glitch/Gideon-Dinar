@@ -1,3 +1,5 @@
+import GlobeBackdrop from '../components/GlobeBackdrop.jsx';
+
 export default function Login({ onEnter }) {
   return (
     <div
@@ -11,7 +13,8 @@ export default function Login({ onEnter }) {
         padding: 16,
       }}
     >
-      <div className="card" style={{ padding: 40, maxWidth: 380, width: '100%', textAlign: 'center' }}>
+      <GlobeBackdrop />
+      <div className="card" style={{ padding: 40, maxWidth: 380, width: '100%', textAlign: 'center', position: 'relative', zIndex: 1 }}>
         <div className="avatar" style={{ width: 76, height: 76, fontSize: 28, margin: '0 auto 20px' }}>
           SD
         </div>

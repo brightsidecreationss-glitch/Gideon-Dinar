@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { events as eventsApi, courses as coursesApi } from '../api.js';
 import Modal from '../components/Modal.jsx';
+import Fab from '../components/Fab.jsx';
 
 const COURSE_TYPES = ['guest lecture', 'office hours', 'field trip', 'review session', 'other'];
 const TRAVEL_TYPES = ['conference', 'diplomatic visit', 'research trip', 'meeting', 'other'];
@@ -105,7 +106,7 @@ export default function Events() {
                     )}
                   </td>
                   <td>
-                    <div style={{ display: 'flex', gap: 6, justifyContent: 'flex-end' }}>
+                    <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
                       <button className="btn btn-sm" onClick={() => setEditing(e)}>
                         Edit
                       </button>
@@ -129,6 +130,8 @@ export default function Events() {
           onSave={handleSave}
         />
       )}
+
+      <Fab onClick={() => setEditing('new')} label="Add event" />
     </div>
   );
 }

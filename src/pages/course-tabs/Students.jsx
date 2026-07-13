@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { students as studentsApi } from '../../api.js';
 import { parseCsvFile } from '../../lib/csv.js';
 import Modal from '../../components/Modal.jsx';
+import Fab from '../../components/Fab.jsx';
 
 const emptyStudent = { name: '', email: '', student_id: '' };
 
@@ -106,7 +107,7 @@ export default function Students({ course }) {
                   <td>{s.email || '—'}</td>
                   <td>{s.student_id || '—'}</td>
                   <td>
-                    <div style={{ display: 'flex', gap: 6, justifyContent: 'flex-end' }}>
+                    <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
                       <button className="btn btn-sm" onClick={() => setEditing(s)}>
                         Edit
                       </button>
@@ -129,6 +130,8 @@ export default function Students({ course }) {
           onSave={handleSave}
         />
       )}
+
+      <Fab onClick={() => setEditing('new')} label="Add student" />
     </div>
   );
 }

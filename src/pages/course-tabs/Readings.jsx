@@ -3,6 +3,8 @@ import { readings as readingsApi } from '../../api.js';
 import { exportReadingsPdf } from '../../lib/exports.js';
 import { useFileUrl } from '../../lib/files.js';
 import Modal from '../../components/Modal.jsx';
+import FileDropZone from '../../components/FileDropZone.jsx';
+import Fab from '../../components/Fab.jsx';
 
 const SOURCE_TYPES = ['journal article', 'policy brief', 'case study', 'book chapter', 'news analysis'];
 const emptyReading = {
@@ -154,7 +156,7 @@ export default function Readings({ course }) {
                     </span>
                   </td>
                   <td>
-                    <div style={{ display: 'flex', gap: 6, justifyContent: 'flex-end' }}>
+                    <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
                       <button className="btn btn-sm" onClick={() => setEditing(r)}>
                         Edit
                       </button>
@@ -181,6 +183,8 @@ export default function Readings({ course }) {
           onSave={handleSave}
         />
       )}
+
+      <Fab onClick={() => setEditing('new')} label="Add reading" />
     </div>
   );
 }
@@ -263,8 +267,8 @@ function ReadingFormModal({ initial, onCancel, onSave }) {
           <input value={form.url || ''} onChange={(e) => setForm({ ...form, url: e.target.value })} placeholder="https://…" />
         </div>
         <div className="field">
-          <label>Or upload a file{initial.file_name ? ` (current: ${initial.file_name})` : ''}</label>
-          <input type="file" onChange={(e) => setFile(e.target.files[0])} />
+          <label>Or attach a file</label>
+          <FileDropZone file={file} currentFileName={initial.file_name} onChange={setFile} />
         </div>
         <div className="field">
           <label>Citation (for the printed reading list)</label>
